@@ -12,14 +12,6 @@ function applyDnsServers() {
   }
 }
 
-applyDnsServers();
-
-const MONGODB_URI = process.env.MONGODB_URI;
-
-if (!MONGODB_URI) {
-  throw new Error("Please define the MONGODB_URI environment variable inside .env or .env.local");
-}
-
 /**
  * Fallback resolver for `mongodb+srv://` URIs when the runtime environment's
  * global c-ares DNS defaults to 127.0.0.1 and refuses SRV queries.
@@ -72,6 +64,13 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     return cached.conn;
   }
 
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error(
+      "Please define the MONGODB_URI environment variable inside .env or Vercel Environment Variables"
+    );
+  }
+
   if (!cached.promise) {
     const opts: mongoose.ConnectOptions = {
       bufferCommands: false,
@@ -79,7 +78,6 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
       serverSelectionTimeoutMS: 8000,
     };
 
-    const uri = MONGODB_URI as string;
     applyDnsServers();
 
     cached.promise = mongoose.connect(uri, opts).catch(async (err) => {
