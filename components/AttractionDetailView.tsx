@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Attraction } from "@/data/attractions";
 import PhotoLightbox from "@/components/PhotoLightbox";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 interface AttractionDetailViewProps {
   attraction: Attraction;
@@ -133,13 +134,18 @@ export default function AttractionDetailView({
                 <ExternalLink className="w-3.5 h-3.5 opacity-80 group-hover:translate-x-0.5 transition-transform" />
               </a>
 
-              <Link
-                href="/#contact"
+              <a
+                href={buildWhatsAppUrl(
+                  HOST_WHATSAPP_DIGITS,
+                  `Hello Susantha, I would like to inquire about visiting ${attraction.name} and transport arrangements from Dawn Breezy Bungalow.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-black/55 hover:bg-black/70 text-white text-sm font-semibold border border-white/30 transition-all shadow-sm"
               >
                 <Compass className="w-4 h-4 text-[#D4A362]" />
                 <span>Ask Susantha for Transport</span>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -518,13 +524,18 @@ export default function AttractionDetailView({
                 </p>
 
                 <div className="space-y-3">
-                  <Link
-                    href="/#contact"
+                  <a
+                    href={buildWhatsAppUrl(
+                      HOST_WHATSAPP_DIGITS,
+                      `Hello Susantha, I would like to inquire about a trip to ${attraction.name} from Dawn Breezy Bungalow.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#C58E47] hover:bg-[#B37E3A] text-white text-sm font-bold shadow-md transition-all"
                   >
                     <Calendar className="w-4 h-4" />
-                    <span>Inquire About Trip</span>
-                  </Link>
+                    <span>Inquire About Trip (WhatsApp)</span>
+                  </a>
 
                   <a
                     href="tel:+94714194368"

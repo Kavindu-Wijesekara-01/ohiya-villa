@@ -46,6 +46,11 @@ import {
   History
 } from "lucide-react";
 import { COUNTRIES } from "@/lib/countries";
+import {
+  HOST_WHATSAPP_DIGITS,
+  buildWhatsAppUrl,
+  formatBookingWhatsAppMessage,
+} from "@/lib/whatsapp";
 
 interface RoomOption {
   id: "double" | "triple" | "full";
@@ -227,10 +232,12 @@ function BookingContent() {
   >([]);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitMode, setSubmitMode] = useState<"standard" | "whatsapp" | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [confirmedBooking, setConfirmedBooking] = useState<any>(null);
 
   const calendarSectionRef = useRef<HTMLDivElement>(null);
+  const bookingFormRef = useRef<HTMLFormElement>(null);
 
   // Sync room param if URL changes
   useEffect(() => {
@@ -397,9 +404,8 @@ function BookingContent() {
   });
   const totalPrice = roomRate * nights;
 
-  // Form submission directly to MongoDB backend
-  const handleSubmitBooking = async (e: React.FormEvent) => {
-    e.preventDefault();
+  // Form submission directly to MongoDB backend (with optional instant WhatsApp redirect)
+  const submitBooking = async (sendViaWhatsApp: boolean) => {
     if (totalRoomsSelected < 1) {
       setErrorMessage("Please select at least 1 bedroom.");
       return;
@@ -416,6 +422,7 @@ function BookingContent() {
     }
 
     setIsSubmitting(true);
+    setSubmitMode(sendViaWhatsApp ? "whatsapp" : "standard");
     setErrorMessage("");
 
     try {
@@ -453,6 +460,13 @@ function BookingContent() {
           setLookupQuery(idOrPassport.trim());
         }
         fetchBookedDates();
+        if (sendViaWhatsApp) {
+          const waUrl = buildWhatsAppUrl(
+            HOST_WHATSAPP_DIGITS,
+            formatBookingWhatsAppMessage(data.booking)
+          );
+          window.open(waUrl, "_blank", "noopener,noreferrer");
+        }
         window.scrollTo({ top: 0, behavior: "smooth" });
       } else {
         setErrorMessage(data.message || "Failed to complete reservation. Please try again or select other dates.");
@@ -462,7 +476,20 @@ function BookingContent() {
       setErrorMessage("A connection error occurred. Please verify your internet connection and try again.");
     } finally {
       setIsSubmitting(false);
+      setSubmitMode(null);
     }
+  };
+
+  const handleSubmitBooking = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitBooking(false);
+  };
+
+  const handleSaveAndWhatsApp = async () => {
+    if (bookingFormRef.current && !bookingFormRef.current.reportValidity()) {
+      return;
+    }
+    await submitBooking(true);
   };
 
   const handleLookupBookings = async (overrideIdentity?: string) => {
@@ -661,26 +688,10 @@ function BookingContent() {
       year: "numeric",
     });
 
-    const waText = [
-      `Hello Susantha, I have submitted a reservation request at Dawn Breezy Bungalow!`,
-      ``,
-      `Reference: ${refCode}`,
-      `Guest Name: ${confirmedBooking.customerName}`,
-      confirmedBooking.customerCountry ? `Country: ${confirmedBooking.customerCountry}` : "",
-      confirmedBooking.idOrPassport ? `ID / Passport: ${confirmedBooking.idOrPassport}` : "",
-      `WhatsApp / Phone: ${confirmedBooking.customerPhone}`,
-      confirmedBooking.customerEmail ? `Email: ${confirmedBooking.customerEmail}` : "",
-      `Accommodation: ${confirmedBooking.roomName}`,
-      `Dates: ${checkInStr} to ${checkOutStr} (${confirmedBooking.nights} nights)`,
-      `Guests: ${confirmedBooking.guests}`,
-      `Total Payable: $${confirmedBooking.totalPrice}`,
-      `Current Status: ${confirmedBooking.status === "confirmed" ? "Confirmed" : "Pending Host Approval"}`,
-      confirmedBooking.specialRequests ? `Special Request: ${confirmedBooking.specialRequests}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const waUrl = `https://wa.me/94714194368?text=${encodeURIComponent(waText)}`;
+    const waUrl = buildWhatsAppUrl(
+      HOST_WHATSAPP_DIGITS,
+      formatBookingWhatsAppMessage(confirmedBooking)
+    );
     const isConfirmed = confirmedBooking.status === "confirmed";
 
     return (
@@ -736,11 +747,23 @@ function BookingContent() {
               : "Your booking request is saved as Pending and sent to Host Susantha for direct approval. You can track live approval anytime using your NIC / Passport number."}
           </p>
 
-          <div className="inline-block bg-[#FAF9F6] border border-[#EAE5DC] rounded-2xl px-5 py-2.5 mb-8">
+          <div className="inline-block bg-[#FAF9F6] border border-[#EAE5DC] rounded-2xl px-5 py-2.5 mb-5">
             <span className="text-xs text-[#7B887E] uppercase tracking-wider block">Reservation Reference</span>
             <span className="font-mono text-lg font-bold text-[#243D2C]">
               {refCode}
             </span>
+          </div>
+
+          <div className="mb-8 flex justify-center">
+            <a
+              href={waUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm font-bold shadow-lg shadow-[#25D366]/25 hover:scale-102 active:scale-98 transition-all"
+            >
+              <MessageCircle className="w-4 h-4 fill-current" />
+              <span>Send Booking Details on WhatsApp</span>
+            </a>
           </div>
 
           {/* Details Table */}
@@ -1442,7 +1465,11 @@ function BookingContent() {
               </h3>
             </div>
 
-            <form onSubmit={handleSubmitBooking} className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE5DC] shadow-sm space-y-4">
+            <form
+              ref={bookingFormRef}
+              onSubmit={handleSubmitBooking}
+              className="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE5DC] shadow-sm space-y-4"
+            >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold text-[#1F2923] mb-1.5">
@@ -1615,25 +1642,45 @@ function BookingContent() {
                 </div>
               )}
 
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#243D2C] to-[#1A2E21] hover:from-[#1A2E21] hover:to-[#112016] text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-[#243D2C]/25 flex items-center justify-center gap-2.5 hover:scale-101 active:scale-99 cursor-pointer"
-                >
-                  {isSubmitting ? (
-                    <span>Submitting Request...</span>
-                  ) : (
-                    <>
-                      <CheckCircle2 className="w-5 h-5 text-[#DFB775]" />
-                      <span>
-                        Submit Reservation Request • ${totalPrice}
-                      </span>
-                    </>
-                  )}
-                </button>
-                <p className="text-[11px] text-center text-[#7B887E] mt-2">
-                  Requests enter as <strong className="text-[#243D2C]">Pending</strong> until approved by Host Susantha. Check anytime using your NIC / Passport number.
+              <div className="pt-2 space-y-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-[#243D2C] to-[#1A2E21] hover:from-[#1A2E21] hover:to-[#112016] text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-[#243D2C]/25 flex items-center justify-center gap-2 hover:scale-101 active:scale-99 cursor-pointer disabled:opacity-60"
+                  >
+                    {isSubmitting && submitMode === "standard" ? (
+                      <span>Submitting Request...</span>
+                    ) : (
+                      <>
+                        <CheckCircle2 className="w-4 h-4 sm:w-5 sm:h-5 text-[#DFB775] shrink-0" />
+                        <span>
+                          Submit Request • ${totalPrice}
+                        </span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isSubmitting}
+                    onClick={handleSaveAndWhatsApp}
+                    className="w-full py-4 px-5 rounded-2xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-xs sm:text-sm transition-all shadow-lg shadow-[#25D366]/25 flex items-center justify-center gap-2 hover:scale-101 active:scale-99 cursor-pointer disabled:opacity-60"
+                  >
+                    {isSubmitting && submitMode === "whatsapp" ? (
+                      <span>Saving &amp; Opening WhatsApp...</span>
+                    ) : (
+                      <>
+                        <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 fill-current shrink-0" />
+                        <span>
+                          Save &amp; Send via WhatsApp
+                        </span>
+                      </>
+                    )}
+                  </button>
+                </div>
+                <p className="text-[11px] text-center text-[#7B887E]">
+                  Both options save your reservation in Host Susantha&apos;s Admin system as <strong className="text-[#243D2C]">Pending</strong> so you can track approval anytime with your NIC / Passport number.
                 </p>
               </div>
             </form>

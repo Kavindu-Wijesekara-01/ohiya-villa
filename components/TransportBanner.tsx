@@ -9,6 +9,7 @@ import {
   ArrowRight,
   Car,
 } from "lucide-react";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 export default function TransportBanner() {
   return (
@@ -105,7 +106,12 @@ export default function TransportBanner() {
               {/* Action Button Row */}
               <div className="flex justify-end pt-2">
                 <a
-                  href="#contact"
+                  href={buildWhatsAppUrl(
+                    HOST_WHATSAPP_DIGITS,
+                    "Hello Susantha, I would like to inquire about booking the Private Mountain Tour Car for a Horton Plains trip from Dawn Breezy Bungalow."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-[#C58E47] hover:bg-[#D69F56] text-[#0D1912] font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 duration-200"
                 >
                   <Car className="w-3.5 h-3.5 opacity-80" />
@@ -174,7 +180,12 @@ export default function TransportBanner() {
               {/* Action Button Row */}
               <div className="flex justify-end pt-2">
                 <a
-                  href="#contact"
+                  href={buildWhatsAppUrl(
+                    HOST_WHATSAPP_DIGITS,
+                    "Hello Susantha, I would like to inquire about hiring one of the 2 highland mountain scooters during my stay at Dawn Breezy Bungalow."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-1.5 px-6 py-2.5 rounded-full bg-[#C58E47] hover:bg-[#D69F56] text-[#0D1912] font-semibold text-xs sm:text-sm shadow-md transition-all active:scale-95 duration-200"
                 >
                   <Compass className="w-3.5 h-3.5 opacity-80" />

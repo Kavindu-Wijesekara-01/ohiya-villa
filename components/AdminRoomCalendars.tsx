@@ -21,6 +21,7 @@ import {
   normalizeRoomCounts,
   toVillaYMD,
 } from "@/lib/bookingUtils";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export interface AdminCalendarBooking {
   _id: string;
@@ -460,7 +461,11 @@ export default function AdminRoomCalendars({
                               <span>{selectedInfo.booking.customerPhone}</span>
                             </a>
                             <a
-                              href={`https://wa.me/${selectedInfo.booking.customerPhone.replace(/[^0-9]/g, "")}`}
+                              href={buildWhatsAppUrl(
+                                selectedInfo.booking.customerPhone,
+                                `Hello ${selectedInfo.booking.customerName}, regarding your stay at Dawn Breezy Bungalow, Ohiya.`,
+                                selectedInfo.booking.customerCountry
+                              )}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700 hover:underline"

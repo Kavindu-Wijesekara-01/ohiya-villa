@@ -15,6 +15,7 @@ import {
   Clock,
   MessageCircle
 } from "lucide-react";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 export default function FacilitiesSection() {
   const quickBadges = [
@@ -137,7 +138,12 @@ export default function FacilitiesSection() {
                   Customized to your hiking schedule
                 </span>
                 <a
-                  href="#contact"
+                  href={buildWhatsAppUrl(
+                    HOST_WHATSAPP_DIGITS,
+                    "Hello Susantha, I would like to inquire about home-cooked Ceylon breakfast & lunch meals during my stay at Dawn Breezy Bungalow."
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-full sm:w-auto min-h-[46px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#243D2C] hover:bg-[#17271D] text-white font-bold text-xs sm:text-sm transition-all shadow-xs hover:scale-102 active:scale-98"
                 >
                   <MessageCircle className="w-4 h-4 text-[#C58E47] fill-current" />

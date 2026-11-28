@@ -18,6 +18,7 @@ import {
   RoomType,
 } from "@/lib/bookingUtils";
 import { COUNTRIES } from "@/lib/countries";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import {
   Calendar,
   Image as ImageIcon,
@@ -1292,7 +1293,11 @@ export default function AdminPage() {
                               <span>Call</span>
                             </a>
                             <a
-                              href={`https://wa.me/${b.customerPhone.replace(/[^0-9]/g, "")}`}
+                              href={buildWhatsAppUrl(
+                                b.customerPhone,
+                                `Hello ${b.customerName}, regarding your reservation (${b.roomName}) at Dawn Breezy Bungalow, Ohiya.`,
+                                b.customerCountry
+                              )}
                               target="_blank"
                               rel="noopener noreferrer"
                               className="px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold inline-flex items-center gap-1 shadow-xs transition-colors"

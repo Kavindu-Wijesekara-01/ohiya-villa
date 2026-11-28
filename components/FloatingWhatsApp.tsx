@@ -1,8 +1,14 @@
 "use client";
 
 import { MessageCircle } from "lucide-react";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 export default function FloatingWhatsApp() {
+  const waHref = buildWhatsAppUrl(
+    HOST_WHATSAPP_DIGITS,
+    "Hello Susantha, I would like to inquire about staying at Dawn Breezy Bungalow, Ohiya."
+  );
+
   return (
     <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end group">
       {/* Tooltip / Prompt bubble on desktop with high contrast */}
@@ -18,7 +24,7 @@ export default function FloatingWhatsApp() {
 
       {/* Floating Action Button */}
       <a
-        href="https://wa.me/94714194368?text=Hello%20Susantha%2C%20I%20would%20like%20to%20inquire%20about%20staying%20at%20Dawn%20Breezy%20Bungalow%2C%20Ohiya."
+        href={waHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Direct WhatsApp Chat with Dawn Breezy Bungalow"

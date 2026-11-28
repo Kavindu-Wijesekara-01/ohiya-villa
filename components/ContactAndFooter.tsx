@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone, Train, ArrowRight, Sparkles, UtensilsCrossed, ShieldCheck, Calendar } from "lucide-react";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 const NAV_LINKS = [
   { label: "Rooms & Rates", href: "/#rooms" },
@@ -25,7 +26,10 @@ const PHONES = [
   {
     label: "WhatsApp & calls (fastest)",
     display: "+94 71 419 4368",
-    href: "https://wa.me/94714194368",
+    href: buildWhatsAppUrl(
+      HOST_WHATSAPP_DIGITS,
+      "Hello Susantha, I would like to inquire about staying at Dawn Breezy Bungalow, Ohiya."
+    ),
     external: true,
     verified: true,
   },

@@ -14,8 +14,10 @@ import {
   ChevronDown,
   Sparkles,
   Maximize2,
-  Clock
+  Clock,
+  MessageCircle
 } from "lucide-react";
+import { buildWhatsAppUrl, HOST_WHATSAPP_DIGITS } from "@/lib/whatsapp";
 
 interface RoomSectionProps {
   onSelectPhoto?: (photoUrl: string, caption: string) => void;
@@ -501,11 +503,13 @@ export default function RoomsSection({ onSelectPhoto }: RoomSectionProps) {
                         </Link>
 
                         <a
-                          href="#contact"
-                          className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#FAF8F4] hover:bg-[#F2EFE8] text-[#243D2C] border border-[#E0D9CD] text-xs sm:text-sm font-semibold transition-all hover:scale-102 active:scale-98"
+                          href={buildWhatsAppUrl(HOST_WHATSAPP_DIGITS, room.whatsappMsg)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="w-full sm:w-auto min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-5 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366]/20 text-[#1F2923] border border-[#25D366]/40 text-xs sm:text-sm font-semibold transition-all hover:scale-102 active:scale-98"
                         >
-                          <Users className="w-4 h-4 text-[#C58E47]" />
-                          <span>Room Inquiries</span>
+                          <MessageCircle className="w-4 h-4 text-[#128C7E]" />
+                          <span>WhatsApp Inquiry</span>
                         </a>
                       </div>
 
