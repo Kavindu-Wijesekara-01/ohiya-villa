@@ -2,42 +2,11 @@
 
 import { useState } from "react";
 import { ChevronDown, HelpCircle } from "lucide-react";
+import { HIGHLAND_FAQS } from "@/lib/faqs";
 
 export default function FaqSection() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-
-  const faqs = [
-    {
-      question: "How far is the bungalow from Ohiya Railway Station?",
-      answer:
-        "Just 200 meters (approx. 950 feet), a relaxed 3-minute walk along Welimada Road. You will not need a taxi or tuk-tuk from the station, and Susantha is happy to assist with your luggage on arrival.",
-    },
-    {
-      question: "Can you arrange transport to Horton Plains National Park?",
-      answer:
-        "Yes, absolutely. We have a dedicated on-site private Car (perfect for families and early morning Horton Plains tours) as well as 2 on-site Scooters for couples and solo adventurers. Most guests take the 5:30 AM sunrise car tour to reach World's End and Baker's Falls before morning mist rolls in.",
-    },
-    {
-      question: "Is parking and high-speed WiFi completely free?",
-      answer:
-        "Yes! We provide free on-site private parking directly in front of the bungalow (no reservation needed) as well as complimentary high-speed WiFi covering all rooms and common living spaces.",
-    },
-    {
-      question: "Do all rooms have private bathrooms with hot water?",
-      answer:
-        "Yes, every single one of our 3 bedrooms has its own en-suite private bathroom with a hot-water shower system, modern bidet spray, fresh towels, and complimentary toiletries.",
-    },
-    {
-      question: "Are home-cooked meals available at the bungalow?",
-      answer:
-        "Yes, warm home-cooked Sri Lankan meals (rice and curry, roti, tea) can be prepared upon request, and you also have access to the kitchen, electric kettle, and tea/coffee supplies.",
-    },
-    {
-      question: "What is the weather and temperature like in Ohiya?",
-      answer:
-        "At 1,770m altitude, Ohiya is refreshingly cool year-round. Daytime temperatures range between 18°C to 22°C (64°F to 72°F) and evening temperatures often drop to 10°C to 14°C (50°F to 57°F). We recommend bringing warm fleeces or jackets for the mornings and evenings.",
-    },
-  ];
+  const faqs = HIGHLAND_FAQS;
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);

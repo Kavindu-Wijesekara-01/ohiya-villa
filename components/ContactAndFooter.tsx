@@ -114,7 +114,10 @@ export default function ContactAndFooter() {
                   <span className="block text-[15px] sm:text-base text-[#F2ECE1] leading-snug">
                     Welimada Road, 90168 Ohiya,
                     <br />
-                    Central Highlands, Sri Lanka
+                    Badulla District, Uva Province, Sri Lanka
+                  </span>
+                  <span className="block text-xs text-[#849489] mt-1">
+                    Also listed on Booking.com as Ohiya View Resort
                   </span>
                 </address>
               </li>
@@ -317,7 +320,7 @@ export default function ContactAndFooter() {
                 Dawn Breezy Bungalow
               </p>
               <p className="text-sm text-[#849489] mt-0.5">
-                Ohiya, Central Highlands, Sri Lanka
+                Ohiya, Badulla District, Central Highlands, Sri Lanka
               </p>
             </div>
           </div>

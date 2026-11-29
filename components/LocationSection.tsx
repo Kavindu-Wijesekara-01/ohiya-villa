@@ -207,6 +207,29 @@ export default function LocationSection() {
             </button>
           </div>
         )}
+
+        {/* Complete Crawlable Ohiya & Surrounding Highlands Directory */}
+        <div className="mt-10 sm:mt-12 pt-7 border-t border-[#EAE5DC]">
+          <div className="text-center max-w-4xl mx-auto">
+            <p className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#7B887E] mb-3">
+              Ohiya &amp; Nearby Highland Destinations
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {ATTRACTIONS.map((item) => (
+                <Link
+                  key={item.slug}
+                  href={`/attractions/${item.slug}`}
+                  className="text-xs font-medium text-[#243D2C] bg-[#FAF8F4] hover:bg-[#243D2C] hover:text-white border border-[#E6DFD3] px-3 py-1.5 rounded-full transition-colors"
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+            <p className="mt-3 text-xs text-[#6B7A70] leading-relaxed">
+              Ideal central base on the Colombo – Kandy – Nanu Oya – Pattipola – Ohiya – Idalgashinna – Haputale – Ella – Badulla scenic rail corridor, connecting Welimada, Udaweriya Valley, Baker&apos;s Falls, Bambarakanda Falls, Ambewela &amp; Nuwara Eliya.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -245,8 +245,8 @@ export default function Hero() {
           </div>
 
           {/* Subheadline - Stays grounded in its balanced position */}
-          <p className="animate-in fade-in duration-700 slide-in-from-bottom-3 delay-200 max-w-xl text-xs sm:text-sm md:text-base text-white/90 font-normal leading-relaxed drop-shadow-sm px-2 mb-5 sm:mb-7">
-            A quiet family run bungalow in Ohiya, offering panoramic pine valley views and easy morning trips to Horton Plains.
+          <p className="animate-in fade-in duration-700 slide-in-from-bottom-3 delay-200 max-w-2xl text-xs sm:text-sm md:text-base text-white/90 font-normal leading-relaxed drop-shadow-sm px-2 mb-5 sm:mb-7">
+            Dawn Breezy Bungalow on Welimada Road, Ohiya — 200m from Ohiya Railway Station, offering pine valley views and easy access to Horton Plains, World&apos;s End &amp; Devil&apos;s Staircase.
           </p>
 
           {/* Plain Borderless Animated Count Strip (Alpine Height • Satisfied Clients • Location Score) */}
