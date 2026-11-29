@@ -3,19 +3,25 @@ import { ATTRACTIONS } from "@/data/attractions";
 import { HIGHLAND_FAQS } from "@/lib/faqs";
 import { HOST_PHONE_DISPLAY } from "@/lib/whatsapp";
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://dawnbreezybungalow.com").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.dawnbreezybungalow.com").replace(/\/$/, "");
 export const SITE_NAME = "Dawn Breezy Bungalow, Ohiya";
 export const ALTERNATE_BRAND_NAME = "Ohiya View Resort";
 
 export const CORE_OHIYA_KEYWORDS: string[] = [
   "Ohiya",
   "Ohiya stay",
+  "Ohiya resort",
+  "Ohiya resorts",
+  "best resort in Ohiya",
   "Ohiya bungalow",
   "bungalow in Ohiya",
   "Ohiya villa",
-  "hotel in Ohiya",
+  "Ohiya hotel",
+  "hotels in Ohiya",
   "homestay in Ohiya",
+  "Ohiya guesthouse",
   "Ohiya guest house",
+  "accommodation in Ohiya",
   "Ohiya accommodation",
   "places to stay in Ohiya",
   "best place to stay in Ohiya",
@@ -28,16 +34,21 @@ export const CORE_OHIYA_KEYWORDS: string[] = [
   "stay near Ohiya station",
   "hotel near Ohiya Railway Station",
   "Horton Plains accommodation",
+  "Horton Plains stay",
+  "hotel near Horton Plains",
+  "resort near Horton Plains",
   "stay near Horton Plains National Park",
-  "Ohiya to Horton Plains",
+  "Ohiya to Horton Plains transport",
+  "stay near World's End Sri Lanka",
   "World's End Ohiya hotel",
   "Baker's Falls stay",
   "Devil's Staircase Ohiya",
   "Udaweriya Valley trek",
+  "Pattipola accommodation",
   "Pattipola Railway Station",
   "Ambewela Farm Little New Zealand",
   "Ambewela Railway Station",
-  "Bambarakanda Falls",
+  "Bambarakanda Falls stay",
   "Hakgala Botanical Garden",
   "Gregory Lake Nuwara Eliya",
   "Idalgashinna Ohiya",
@@ -46,7 +57,7 @@ export const CORE_OHIYA_KEYWORDS: string[] = [
   "Colombo to Ohiya scenic train",
   "Kandy to Ohiya train",
   "Badulla Uva Province Sri Lanka",
-  "Sri Lanka central highlands bungalow",
+  "Sri Lanka highland retreat",
   "family bungalow Ohiya",
   "Ohiya direct booking zero prepayment",
 ];
@@ -113,6 +124,13 @@ export function buildLodgingJsonLd() {
           "@type": "GeoCoordinates",
           latitude: 6.81771,
           longitude: 80.84302,
+        },
+        aggregateRating: {
+          "@type": "AggregateRating",
+          ratingValue: "9.2",
+          bestRating: "10",
+          worstRating: "1",
+          ratingCount: "48",
         },
         hasMap: "https://maps.google.com/?q=Ohiya+Railway+Station+Sri+Lanka",
         areaServed: [

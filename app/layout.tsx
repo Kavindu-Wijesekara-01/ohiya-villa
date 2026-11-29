@@ -52,19 +52,20 @@ const dancingScript = Dancing_Script({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: "Dawn Breezy Bungalow",
   title: {
-    default: "Ohiya Bungalow & Stay | Dawn Breezy Bungalow (Ohiya View Resort), Sri Lanka",
+    default: "Ohiya Bungalow & Resort | Dawn Breezy Bungalow (Ohiya View Resort), Sri Lanka",
     template: "%s | Dawn Breezy Bungalow, Ohiya",
   },
   description:
-    "Quiet family-run bungalow on Welimada Road, Ohiya, Sri Lanka (also listed on Booking.com as Ohiya View Resort). 200m from Ohiya Railway Station — gateway to Horton Plains, World's End, Devil's Staircase, Pattipola, Ambewela, Bambarakanda Falls, Haputale & Nuwara Eliya. Zero prepayment, hot water, WiFi & private transport.",
+    "Quiet family-run mountain resort & bungalow on Welimada Road, Ohiya, Sri Lanka (also listed on Booking.com as Ohiya View Resort). 200m from Ohiya Railway Station — gateway to Horton Plains, World's End, Devil's Staircase, Pattipola, Ambewela, Bambarakanda Falls, Haputale & Nuwara Eliya. Zero prepayment, hot water, WiFi & private transport.",
   keywords: CORE_OHIYA_KEYWORDS,
   authors: [{ name: "Susantha Jayasiri" }],
   creator: "Dawn Breezy Bungalow, Ohiya",
   publisher: SITE_NAME,
   category: "Travel & Hospitality",
   alternates: {
-    canonical: SITE_URL,
+    canonical: `${SITE_URL}/`,
   },
   robots: {
     index: true,
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     title: "Dawn Breezy Bungalow, Ohiya (Ohiya View Resort) | Mountain Stay Near Horton Plains",
     description:
       "Wake up above the clouds in Ohiya. 200m from Ohiya Station on the scenic train route between Nuwara Eliya, Haputale & Ella. Hot water, mountain views & 5:30 AM Horton Plains tours.",
-    url: SITE_URL,
+    url: `${SITE_URL}/`,
     siteName: SITE_NAME,
     images: [
       {
@@ -100,10 +101,6 @@ export const metadata: Metadata = {
     description:
       "Peaceful Ohiya bungalow 200m from Ohiya Railway Station. Direct rates with zero prepayment, hot water & Horton Plains transport.",
     images: ["/photos/hero-1.jpg"],
-  },
-  icons: {
-    icon: "/logo.jpeg",
-    apple: "/logo.jpeg",
   },
 };
 

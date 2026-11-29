@@ -5,7 +5,7 @@ import ContactAndFooter from "@/components/ContactAndFooter";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import AttractionDetailView from "@/components/AttractionDetailView";
 import { ATTRACTIONS, getAttractionBySlug, getAllAttractionSlugs } from "@/data/attractions";
-import { buildAttractionJsonLd, SITE_URL } from "@/lib/seo";
+import { buildAttractionJsonLd, SITE_NAME, SITE_URL } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{
@@ -38,15 +38,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: [
       attraction.name,
       attraction.sinhalaName,
+      `${attraction.name} Sri Lanka`,
       `${attraction.name} Ohiya`,
-      `${attraction.name} stay`,
+      `stay near ${attraction.name}`,
       `hotels near ${attraction.name}`,
       `bungalow near ${attraction.name}`,
+      "Ohiya resort",
       "Ohiya bungalow",
       "Ohiya accommodation",
       "Dawn Breezy Bungalow Ohiya",
       "Ohiya View Resort",
-      "Horton Plains",
+      "Horton Plains accommodation",
       "Ohiya Railway Station",
       "Nuwara Eliya",
       "Haputale",
@@ -59,6 +61,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${attraction.name} | Nearby Dawn Breezy Bungalow, Ohiya`,
       description: `${attraction.shortDescription} (${attraction.distance} from Dawn Breezy Bungalow, Ohiya)`,
       url: canonicalUrl,
+      siteName: SITE_NAME,
       images: [
         {
           url: attraction.heroImage,
